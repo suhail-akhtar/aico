@@ -50,10 +50,10 @@ their limits — none of these is an official leaderboard submission.</sub>
 
 | | Get it | Notes |
 |---|---|---|
-| **Windows** (10/11, x64) | [**AICO-Setup-0.57.0-win-x64.exe**](https://github.com/suhail-akhtar/aico/releases/download/v0.57.0/AICO-Setup-0.57.0-win-x64.exe) | Installer · updates itself · not code-signed yet, so SmartScreen asks once (*More info → Run anyway*) |
-| **Linux** (x64) | [**AppImage**](https://github.com/suhail-akhtar/aico/releases/download/v0.57.0/AICO-0.57.0-linux-x64.AppImage) · [**.deb**](https://github.com/suhail-akhtar/aico/releases/download/v0.57.0/AICO-0.57.0-linux-x64.deb) | AppImage updates itself; the .deb best-effort |
-| **Terminal** (any OS with Node 22.5+) | [**aico-0.57.0.tgz**](https://github.com/suhail-akhtar/aico/releases/download/v0.57.0/aico-0.57.0.tgz) | The `aico` command. `npm install -g https://github.com/suhail-akhtar/aico/releases/download/v0.57.0/aico-0.57.0.tgz` puts it on your PATH; the VS Code extension needs it |
-| **VS Code** | [**aico-vscode-0.6.41.vsix**](https://github.com/suhail-akhtar/aico/releases/download/v0.57.0/aico-vscode-0.6.41.vsix) | `code --install-extension aico-vscode-0.6.41.vsix` |
+| **Windows** (10/11, x64) | [**AICO-Setup-0.58.0-win-x64.exe**](https://github.com/suhail-akhtar/aico/releases/download/v0.58.0/AICO-Setup-0.58.0-win-x64.exe) | Installer · updates itself · not code-signed yet, so SmartScreen asks once (*More info → Run anyway*) |
+| **Linux** (x64) | [**AppImage**](https://github.com/suhail-akhtar/aico/releases/download/v0.58.0/AICO-0.58.0-linux-x64.AppImage) · [**.deb**](https://github.com/suhail-akhtar/aico/releases/download/v0.58.0/AICO-0.58.0-linux-x64.deb) | AppImage updates itself; the .deb best-effort |
+| **Terminal** (any OS with Node 22.5+) | [**aico-0.58.0.tgz**](https://github.com/suhail-akhtar/aico/releases/download/v0.58.0/aico-0.58.0.tgz) | The `aico` command. `npm install -g https://github.com/suhail-akhtar/aico/releases/download/v0.58.0/aico-0.58.0.tgz` puts it on your PATH; the VS Code extension needs it |
+| **VS Code** | [**aico-vscode-0.6.42.vsix**](https://github.com/suhail-akhtar/aico/releases/download/v0.58.0/aico-vscode-0.6.42.vsix) | `code --install-extension aico-vscode-0.6.42.vsix` |
 
 Every build: **[latest release](https://github.com/suhail-akhtar/aico/releases/latest)**.
 The desktop app needs no Node install — the engine runs inside it — and shares
@@ -70,10 +70,10 @@ The desktop app needs no Node install — the engine runs inside it — and shar
 ### 💸 Token-saving by design
 Requests are built from an append-only log, so the prompt prefix never changes
 behind the model's back and **provider prompt caches actually hit — 89–96%
-measured on DeepSeek** (three long runs; OpenAI measured 14–53% before the 0.20.1
-caching fix and has not been re-measured since; Anthropic not yet measured live).
-On DeepSeek a cached token costs **1/50** of a fresh one; on OpenAI and Anthropic,
-1/10. Rarely used tools load only when needed, so **every request
+measured on DeepSeek** over three long runs. In a small live check, Claude Sonnet 5.6
+and GPT-6 Luna read all of the previous prompt from cache at every step. A cached
+token costs **1/50** of a fresh one on DeepSeek Flash, 1/20 on Claude Sonnet 5.6 and
+1/10 or less on GPT-6. Rarely used tools load only when needed, so **every request
 is 41% smaller** (~24K → ~14K tokens). Old tool output is masked in batches (so
 the cache breaks rarely), not re-sent forever. [How →](#-token-saving-by-design)
 
@@ -235,8 +235,8 @@ badge while you're there, and no saved passwords filled in unless you say so.
 - **Teach it once.** Press **Teach**, do a task on a site the way you always do, press Stop — AICO turns it into a procedure: you review the steps (with screenshots), mark what varies as parameters (`{{customer_name}}`) and say what it is for. Any chat can then run it with new values in its own tab; it finds each button and field again by what it is called (a renamed or moved button still works), stops for your OK before buying, sending or deleting, and never records a password, card number or code — those are filled from a stored credential or handed to you.
 - **Private by default.** Trackers and third-party cookies blocked, HTTPS-first, Global Privacy Control sent, a Chrome-standard identity with no "Electron" fingerprint, and **everything it learns stays on this computer** — no telemetry, no account.
 - **Knows what you have open — and what you read.** The copilot always has a one-line picture of every open tab (page type, price, rating), so *"which of my open tabs is cheapest?"* needs no clicking around. Switch on **memory by meaning** and it remembers the pages you actually read, encrypted on this computer: *"where was that red leather jacket I looked at last week?"* finds it even after the tab is closed.
-- **Can't be talked into things.** Pages can hide instructions for AI in invisible text. AICO strips text a person cannot see and marks instructions aimed at the AI as untrusted page content before the model reads anything — and the shields panel shows what it caught.
-- **Safe by design.** It never solves CAPTCHAs or "I'm human" checks, never *sees* a password, card number or one-time code, and a purchase, send or delete waits for your Allow — enforced in code. It can sign in from the vault on the site a credential belongs to, without the value ever reaching the model.
+- **Built so a tricked model can do as little as possible.** No AI browser is fully safe from prompt injection, and that includes this one: a web page can sometimes mislead a model. AICO strips text a person cannot see and marks instructions it recognises as untrusted page content before the model reads anything, and the shields panel shows what it caught. A leak guard stops what the agent read in one place being copied to another without you.
+- **Limits enforced in code, not asked for in a prompt.** It never solves CAPTCHAs or "I'm human" checks and never types a password, card number or one-time code. The vault never gives a stored password to the model, though anything shown on a page can still be read by the agent. It asks before actions it recognises as buying, sending, moving money, granting access or deleting, and recognition is not perfect. It can sign in from the vault on the site a credential belongs to, without the value ever reaching the model.
 - **Pop it out.** One click (Ctrl+Shift+N) moves every tab into its own window without reloading a thing; close it and they come home.
 - **Many agents, no collisions.** Each chat drives its own labelled background tabs, so two projects can use the browser at once while your page stays yours; a tab two chats want is taken in turn. The browser copilot answers about the page — and hands real work (code, projects, servers) to a proper chat with the page attached.
 
@@ -297,7 +297,7 @@ badge while you're there, and no saved passwords filled in unless you say so.
 
 ### 🛡 Security built into every change
 
-- **Shift-left by default:** a security scan on every commit, CodeQL, dependency/lockfile/licence checks and an SBOM on every release, and a pen-test suite (1,100+ attacks on the real engine: auth, forged origins, DNS rebinding, path traversal, SSRF, secret leaks, fuzzing) in CI.
+- **Shift-left by default:** a security scan on every commit, dependency/lockfile/licence checks and an SBOM on every release, and a pen-test suite against the engine's HTTP API (1,100+ attacks: auth, forged origins, DNS rebinding, path traversal, SSRF, secret leaks, fuzzing), run on the release machine before every release.
 - **Fail-safe:** every guard denies when something breaks; a cloned repo's settings can only tighten safety; turning on full autonomy or loosening safety needs a real person, never the API token alone.
 - **The agent's shell stays in its lane:** writing outside your project, downloading programs, installing software globally or running something just downloaded needs you — in every mode, full autonomy included.
 - **Code AICO writes gets the same checks:** secrets, risky patterns and vulnerable dependencies in its own changes block "done".
@@ -347,7 +347,7 @@ flowchart LR
   L[(Append-only<br/>event log)] --> D[Derive request]
   D --> P["Stable prefix<br/>tools · system · history"]
   P -->|cache hit 89–96% on DeepSeek| M((Model))
-  D --> T["Volatile tail<br/>todo · notes"]
+  D --> T["What changed<br/>said once, at the end"]
   T --> M
   M --> E[New events] --> L
   subgraph Pressure[" When the window fills "]
@@ -356,8 +356,10 @@ flowchart LR
   D -.-> Pressure
 ```
 
-- **The prefix never moves.** Because a request is *derived* from an append-only log, everything before the newest step is byte-identical to the last request — exactly what provider caches reward. Volatile notes go at the end and stay where they were sent, so OpenAI's cache grows with the conversation (measured cached tokens per step: **14.1K → 16.6K → 19.1K → 21.7K**, where it used to sit flat at the 13.9K static prefix).
-- **Every provider's cache, used properly.** Explicit `cache_control` on Anthropic (tools and system for an hour, the conversation for five minutes); `prompt_cache_key` and sticky routing on OpenAI/OpenRouter; DeepSeek, Kimi and Z.AI implicit caching kept warm.
+- **The prefix never moves.** Because a request is *derived* from an append-only log, everything before the newest step is byte-identical to the last request — exactly what provider caches reward. The date, your working tree and open todos are said once, after the newest message, and again only when they change. They stay where they were said, on every provider. In a small live check of five steps, Claude Sonnet 5.6 and GPT-6 Luna read **all of the previous prompt** from cache at every step.
+- **Every provider's cache, used properly.** Explicit marks for Claude, direct and through OpenRouter (tools and system for an hour, the conversation for five minutes); each chat stays with one provider on OpenRouter; OpenAI, DeepSeek, Kimi, Gemini and Z.AI cache by themselves and are kept warm.
+- **Tools join at the end.** A group of tools loaded in the middle of a chat used to rewrite the whole prompt. Claude and OpenAI now get it added at the end, so nothing before it is paid for again.
+- **Each model's own reasoning goes back to it,** in the form its vendor asks for, so a long tool run does not start thinking from nothing at every step.
 - **Masking is batched.** Every mask breaks the cache once, so stale tool output is folded only past half the window, capped, and in batches — measured to be the difference between saving money and spending it.
 - **Zero-token scaffolding.** App templates copy in as files, skills load only when selected, the codebase index is queried and never pasted, and widget specs are fetched on demand — the model pays for what it uses.
 - **Spend you control.** Per-session cost and token ceilings (sub-agents count toward them), estimated vs billed cost kept apart, and a cost ceiling printed before any evaluation run.
@@ -437,7 +439,7 @@ Download the installer for your system from the table at the top of this page. T
 For the **terminal** or the **VS Code extension** you need the `aico` command. It is one file on every release, and it needs **Node 22.5+** (built-in SQLite):
 
 ```sh
-npm install -g https://github.com/suhail-akhtar/aico/releases/download/v0.57.0/aico-0.57.0.tgz
+npm install -g https://github.com/suhail-akhtar/aico/releases/download/v0.58.0/aico-0.58.0.tgz
 ```
 
 To update, run the same command with the newer release's link. (The package called `aico` on the npm registry is unrelated software; install from the release.)
@@ -455,16 +457,20 @@ aico --agent review -p "review my diff"
 
 | Provider | Key | Notes |
 |---|---|---|
-| **OpenAI** | `OPENAI_API_KEY` | Responses API for gpt-5.6/gpt-6 (tools + reasoning together); image generation |
-| **Anthropic** | `ANTHROPIC_API_KEY` | Explicit `cache_control`; cached input is billed at a tenth of the input rate (our own savings not yet measured live) |
-| **Google Gemini** | `GEMINI_API_KEY` | Widest input surface (image, audio, video) |
-| **OpenRouter** | `OPENROUTER_API_KEY` | Any model; sticky routing keeps caches warm |
-| **DeepSeek** | `DEEPSEEK_API_KEY` | V4; cache hits at 1/50 of a miss; the model behind the benchmarks |
-| **Moonshot Kimi** | `MOONSHOT_API_KEY` | K3, K2.7 Code, K2.6; reasoning replayed |
-| **Z.AI (GLM)** | `ZAI_API_KEY` | Implicit caching; Coding Plan endpoint |
+| **OpenAI** | `OPENAI_API_KEY` | GPT-6 and GPT-5.x on the Responses API (tools and reasoning together); image generation; Bulk |
+| **Anthropic** | `ANTHROPIC_API_KEY` | Claude 5.x; explicit `cache_control`; cached input is billed at a tenth of the input rate or less; Bulk |
+| **Google Gemini** | `GEMINI_API_KEY` | Gemini 3 and 4; widest input surface (image, audio, video); Bulk |
+| **OpenRouter** | `OPENROUTER_API_KEY` | Any model; each chat stays with one provider, which keeps its cache warm; Bulk where the model has it |
+| **DeepSeek** | `DEEPSEEK_API_KEY` | `deepseek-flash` and `deepseek-v4-pro`; cache hits at 1/50 and 1/30 of a miss; the family behind the benchmarks |
+| **Moonshot Kimi** | `MOONSHOT_API_KEY` | K3.1 Pro and K3; reasoning replayed; Bulk |
+| **Z.AI (GLM)** | `ZAI_API_KEY` | GLM-5.4, 5.3 and 5.3 Flash; automatic caching |
 | **Ollama** | *(none)* | Local, free, private — fully offline |
 
-The model name picks the provider (`aico -m glm-4.6` goes to Z.AI). Keys live in
+*Bulk* is the provider's own batch service: slower and cheaper, offered for deep
+research and off until you choose it. Qwen on Alibaba's own endpoint, added as an
+OpenAI-compatible provider, has it too. DeepSeek and Z.AI do not offer one.
+
+The model name picks the provider (`aico -m glm-5.3-flash` goes to Z.AI). Keys live in
 `~/.aico/settings.json` (`aico provider add` or Settings → Models, where each
 provider's models are a searchable list and *Test* checks which ones read images).
 
@@ -575,7 +581,7 @@ the editor is a tool: `VSCodeDiagnostics`, `VSCodeTasks`, `VSCodeReferences`,
   "promptCaching": { "prefixTtl": "1h" },
   "sandbox": { "mode": "workspace-write" },
   "safetyLimits": { "maxCostPerSession": 5.00 },
-  "imageGeneration": { "provider": "openai", "model": "gpt-image-1", "quality": "low" },
+  "imageGeneration": { "provider": "openai", "model": "gpt-image-2.6-flare", "quality": "low" },
   "mcpServers": { "playwright": { "command": "npx", "args": ["@playwright/mcp"] } }
 }
 ```

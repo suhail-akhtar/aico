@@ -31,8 +31,8 @@ installed in. Everything it reads and writes is scoped there, and so is the
 per-project scratch workspace it keeps its own files in — reports, logs, spilled
 tool output. Your repository stays yours.
 
-**The model name decides the provider.** `aico -m glm-4.6` goes to Z.AI even if
-your default is OpenRouter, and `aico -m kimi-k3` goes to Moonshot. You do not
+**The model name decides the provider.** `aico -m glm-5.3-flash` goes to Z.AI even if
+your default is OpenRouter, and `aico -m kimi-k3.1-pro` goes to Moonshot. You do not
 have to switch anything first.
 
 ```sh
@@ -86,6 +86,223 @@ colours. Four things change:
 The README has the build steps — it is not on the Marketplace yet.
 
 ---
+
+## Research and study in AICO Browser
+
+### Watches
+
+Type `/watch` in the address bar on any page, open **Watches** in the side panel, or press the eye on a For You card. You see a card first, and nothing is watched until you press **Keep watching**. You can name it, say what to look for, limit it to the part under a heading, choose how often, and ask for a draft when it changes. `/watch https://example.org/jobs research, lecturer` fills in the address and the words.
+
+AICO checks while the app is open. Closing the app stops the checks, and the panel shows what was skipped, then checks once to catch up. Each watch lists every check: **Changed**, **No change**, **Failed**, **Blocked**, **Signed out** or **Skipped**. Only **Changed** tells you anything. A failed check is not news about the page.
+
+A check carries no cookies, so a page that needs you signed in shows **Signed out**. To watch such a page, turn on **Use my sign-in** for that watch. What changes on it then goes to your background model to be summarised.
+
+A check reads the page without running its scripts, so a page that builds itself in the browser reads as empty, and the panel says so. Pages on your own network, graded work and confidential review systems cannot be watched.
+
+If a page tries to make AICO do something, nothing happens. The run that reads a change has no tools, and the panel says what was tried. A draft you asked for is held in the panel for 14 days. It is never sent.
+
+**Limits.** A watch covers up to 5 pages, and you can have 15 active. A watch pauses after 60 days with no change and stops at 90, and it tells you when it does. **Start again** turns it back on.
+
+**Your library.** Tick **Watch my library for retractions and new versions**. Once a day AICO looks up each paper's DOI in the scholarly records. No model is involved, and only DOIs leave your device. A paper with no DOI is counted as not checked.
+
+**When AICO speaks.** Without being asked, AICO says something only when something you asked for came true, a run finished, or you just said so. It waits until a page finishes, a task ends or a tab closes, and shows one small chip beside the address bar. New installs get two a day. Ignore a chip and that source waits longer, and after two in a row it stops until you turn it back on in Watches. The **x** means not interested for 30 days. Whatever is held back stays in the panel.
+
+### Teaching AICO a task
+
+Press **Teach** in the toolbar and do the task once. Passwords, cards and codes are never recorded. Press **Stop** and review the steps. Each step shows what it must prove, such as "Page shows “Request received”". Press × on any that will not always be true.
+
+**Check and save** runs the task once while you watch, then saves it. A task that does not work is not saved, and the review shows which step failed and why.
+
+The check repeats your steps for real, with the values shown. It stops before anything that may buy, send, delete or save, and before passwords, files and human checks. If a step should not be repeated for another reason, tick **Stop the check before this step**. Steps it did not reach are proven the first time the task really runs.
+
+A saved task carries on if a site changes a little. If a step cannot be trusted, it stops and tells you which one. After two failed runs in a row it will not run again until you check it, under **Taught procedures** in the browser menu. A saved task never gets round your approval for buying, sending or deleting.
+
+### What a scheduled job may cost
+
+A new scheduled job tells you what it may cost on your key, and Tasks keeps showing it. Before a job has run this is a rough figure, and it says so. Afterwards it comes from the job's real runs.
+
+A job stops by itself at $50 in any 24 hours, then pauses until you resume it, and Tasks says why. This is there to catch a runaway, so normal work should never meet it. Change it under **Settings → Spending limit per job**, where 0 turns it off. You can ask for a lower limit on one job.
+
+### When a page does not cooperate
+
+AICO checks what each step really did, by comparing the page before and after it. A step that changes nothing is reported as that. After two such tries on one control the third is refused, and the agent has to re-read the page, find another way or ask you. The refusal ends as soon as the page changes, or when you send a new message.
+
+Nothing is clicked through a pop-up or overlay. The agent is told what is in the way, and that Escape usually closes it. AICO does not press a page's own close button by itself.
+
+If a page fails to load with a server or connection error, AICO reloads it up to twice before the agent hears about it. It only does this for a page it opened to read. It never reloads after a click or a form, because that could send something twice. If a step runs out of time, the agent has to read the page before it may act again, because the step may have gone through.
+
+When a run ends on something the page has not shown, the reply ends with **What the page shows**: what is done, what is not verified and what was skipped. Read that part first. It comes from the page and not from the model. It says what changed on the page, not whether that was what you wanted.
+
+### Check this
+
+Select any text on a page and press **Check**, or type `/check` and a sentence in the address bar. **Fact-check** on an article and `/factcheck` check the main claims of the page, and **Check this answer** under an AI answer checks that answer.
+
+AICO pulls out what can be checked, searches papers and the web for and against each claim, reads a handful of sources and shows each claim with the words those sources really use. It takes about a minute and usually costs a cent or two.
+
+Code decides the verdict. A quotation counts only if it is really in the source, so a model cannot make a claim look confirmed. The verdicts say what the sources AICO read say, not whether the claim is true:
+
+- **The sources back this**, or **Most sources here back this** when one or two disagree.
+- **The sources disagree**.
+- **The sources say otherwise**, or **Most sources here say otherwise**.
+- **Not found in what AICO read**. That does not make it false, and paywalled work may say more.
+
+Press **Go deeper with full research** to take a claim further. On a quiz or exam page Check stays off, like everything else.
+
+### Capturing a page
+
+Press the camera button in the toolbar, or Alt+Shift+S. The page freezes and you choose:
+
+- **Drag over a part** to capture just that.
+- **Capture visible page** for what is on screen.
+- **Capture full page** for all of it, down to the end. The page scrolls by itself for a few seconds so content that loads on scroll is included, then returns to where you were.
+- **Full page as PDF** for the same picture in a PDF.
+
+Captures are PNG at your screen's real pixels, with nothing reduced. A page too tall for one image is saved as numbered files. The PDF is an exact picture of the page with its words laid over it unseen, so you can select, search and copy them. Words in scripts other than Latin are in the picture but cannot be selected yet, and the result says how many. A page that keeps growing as it scrolls is captured to a limit, and a page that scrolls inside its own panel (some mail and chat sites) can only be captured as it is on screen. The result says so when either happens.
+
+**Marking up a capture.** On a capture of the visible page or a part of it, choose **Mark up or hide a part**. Hide replaces what you drag over with flat blocks written into the picture, so it cannot be recovered from the saved file. Use it for names, addresses and numbers before you share a capture. A large shape such as a face can still be recognisable. Box, Arrow, Draw and Text are drawn into the picture too.
+
+### Downloads
+
+Downloads go to your Downloads folder. In Settings, Browser, you can pick another folder, or turn on **Ask where to save each file**. Right-click **Save … as** always asks.
+
+- **Pause** and **Resume** are on each download in the list (the download button, or Ctrl+J).
+- If AICO Browser closes in the middle of a download, it is listed as stopped. **Resume** carries on from where it was, when the website allows it; otherwise it starts again.
+- A file that can run programs waits for you to choose **Keep** or **Discard**, and it is not on disk under its own name until you choose Keep.
+- Windows Defender checks each program before it can be opened. If it finds a threat, AICO deletes the file and the list says so. A file that could not be checked says "not checked for viruses".
+
+### Video and sound tools
+
+When a page plays video or sound, a tools button appears in the toolbar. It opens the tools in the side panel, beside the page, so you see the video change as you adjust it:
+
+- **Speed** from 0.5× to 3×. Voices keep their pitch.
+- **Boost** up to 600%, **Clearer voices** for talks and quiet dialogue, and **Even volume** for late at night or a noisy room.
+- **Brightness, contrast and colour** for the video.
+- **Picture in picture**.
+
+The tools stay on for that tab as you move from page to page, until you choose **Back to normal**. Some sites send their sound from another site that does not allow it to be changed; the sound tools then say so, and speed and picture still work.
+
+In Settings, Browser, **Picture in picture when you switch tabs** keeps a playing video in a small window while you are on another tab. To stop a site playing video or sound by itself, open site information (the icon left of the address) and set **Autoplay** to Block.
+
+### Recording the browser
+
+In the menu, choose **Record the browser**. Pick a quality (720p, 1080p, 1440p or 2160p), a format, and whether to record your voice, then **Start recording**. A red mark with a clock stays at the top until you press **Stop**. Then save the video where you like.
+
+- The video follows you from tab to tab, and shows your pointer with a ring on every click.
+- **MP4** plays almost everywhere. **WebM** is smaller, but some players cannot skip around in it.
+- If the page is smaller than the size you chose, the picture is enlarged, not sharper, and the mark says so.
+- Not recorded yet: sound from the page itself, the toolbar, and AICO's own pages such as the new tab page and Settings.
+- Everything on the page is recorded as you see it, so keep private pages out of view. Nothing leaves your computer.
+
+### Asking about one part of a research report
+
+Under **Ask this report**, choose a section in **About**, or select words anywhere in the report, then ask. The answer comes only from the sources that report read, and shows the words it rests on. If the sources do not cover your question, it says so.
+
+**Check this part again, with fresh sources** looks that part up again in sources found now, which is how to see whether a finding still holds or has been overtaken.
+
+### Moving AICO to another computer, or keeping a backup
+
+In Settings, **Backup & restore** exports one file with your settings, skills, memory, AICO Browser's bookmarks, history and watches, what AICO has learned about you, your research reports, paper library, study cards, and the shared workspace folder. Chats, with the files they made, and API keys are included only if you switch them on.
+
+Switch on **Lock with a password** to encrypt the whole file. Only AICO can open a locked backup, and a forgotten password cannot be recovered by anyone. Saved passwords and website sign-ins never go into a backup: move passwords with the Passwords page's own export. If something could not be copied safely, AICO tells you what was left out.
+
+### Asking AICO to change a setting
+
+Tell AICO what you want, such as "switch to the dark theme" or "use DuckDuckGo as my search engine". It can change the theme, contrast, interface size, conversation width, search engine, address bar, what opens on startup, the bookmarks bar, how to send, and what the chat shows.
+
+Passwords, API keys, approvals, protection, permissions, spending limits and connections stay yours. If you ask for one, such as "show me my password", AICO asks first, opens the right page, and tells you what to do there. It cannot read those pages.
+
+AICO's own tools answer to words you typed yourself. If a request was pasted, spoken or came from a page, AICO asks before acting on it. Saving a memory or a schedule asks too once the conversation has read a web page.
+
+### What AICO stops and what it cannot
+
+No AI browser is fully safe from prompt injection, and that includes this one. A web page can sometimes mislead a model. AICO is built so a misled model can do as little as possible, and it will still sometimes ask you things you did not expect.
+
+- **It asks** before actions it recognises as buying, sending, moving money, letting an app into an account, changing your account's security, handing in coursework or deleting. Recognition is not perfect, so read what it says it is about to do.
+- **It asks** before copying what it read on one site to another, and if it keeps opening new addresses on one site after reading something private. If you did not expect the question, say no.
+- **It asks** before its first step on a bank or a health record site, once per site until AICO restarts.
+- **It stays off** password managers, account recovery pages and security settings. Those are yours to do by hand.
+- **Pictures in answers** from most sites show a button first, because loading a picture tells that site it was opened. Click it to see them.
+- **Hidden text in a PDF** is taken out before anything reads the file, and AICO tells you it was there. That can be someone trying to steer an AI.
+
+It cannot catch everything. Reworded private text and very short secrets can get past the leak guard, and a page can word a button in a way AICO does not recognise. Keep the agent away from accounts you could not afford to have misused.
+
+### Parallel work
+
+Each sub-question in a research run is a lane. Lanes are written and checked at the same time, and the progress panel shows them side by side. Every sentence still faces the same checks, so going wider changes how fast a run is and not what a sentence must prove.
+
+For a question with separate angles, such as comparing three products or studies, the agent can send out several readers at once, and you will see **Looking into several angles at once**. Readers can read the public web and papers and nothing else: no tabs, no clicking, no sign-ins. Each one costs about a full agent, so simple questions get a direct search. Doing things on pages stays with the one agent, one step at a time. A search key in Settings makes readers much faster, because they are no longer waiting on the free search queue.
+
+### Research depth and Bulk
+
+Choose **Deep research** on a new tab, then **Quick**, **Standard** or **Deep**: up to 8, 20 or 40 sources. Each stops by itself at a generous limit, which is shown on the plan.
+
+Select **Bulk** on a research plan to let the configured reading and checking models use their providers’ batch services. It starts off for each plan. It is offered when both models take batches: Claude, OpenAI, Gemini, Kimi K3 and K3.1 Pro, many models on OpenRouter, and Qwen on Alibaba's own endpoint. DeepSeek and Z.AI have no batch service, but their models can go through OpenRouter. Planning, writing and interactive chat stay on direct calls.
+
+Bulk trades a longer wait for a lower price, usually half. The provider decides how soon a job starts: in our tries Claude answered within three minutes, while OpenAI had not started after 25. Providers can keep the submitted questions, passages and replies for a while. Progress shows when a group leaves and when it returns. After 30 minutes AICO cancels the job, gives the provider up to 11 minutes to hand back what is ready, and asks for the rest directly. Most models on OpenRouter cannot be cancelled, so AICO waits up to an hour more for those, and tells you. A late answer and its repeat can both be billed. An interrupted run can send work again. The cost shown is what the provider reports where it reports one, and an estimate otherwise, and requests already on their way can carry a run past its dollar limit.
+
+Prompt caching is separate, and on by default. Every request holds the one before it, word for word, with the new part at the end, because that is what providers charge less for. Set `promptCaching.enabled` to `false` to stop AICO asking for cache writes. A provider can still cache by itself. Hits, write charges and discounts depend on the provider and model.
+
+What changes while you work, such as the date, changed files and open todos, is told to the model once, after your newest message, and again only when it changes. The Git summary lists up to four paths in 160 bytes, conflicts first, and counts the rest. Use `git status --short` for the full list.
+
+### What a report's checks mean
+
+Every cited sentence is set beside the passage it rests on. We check that the source says it. You judge whether the source is right.
+
+Each sentence goes through rules in code, a reading of the passage that must quote the words it rests on, and a second reading that tries to fault it. Long sentences are split first, so each claim is checked alone. A sentence that fails is removed and listed at the end. One that says more than its source stays, marked **[partly supported]**. Lines that start with **Inference:** are the report's own reasoning and are not checked. The report gives the exact counts for that run.
+
+These checks are AI too and can be wrong. The sources table shows what kind of study each paper is, when OpenAlex has tagged it, and any correction or expression of concern on the record.
+
+### Your own search keys
+
+Everything here works with nothing set. If you have a search API key, AICO uses it instead. Open Settings, Browser.
+
+- **Web search.** Pick Brave Search, Tavily, Serper, Exa or Perplexity and paste your key. Searches then go to that service, with no wait between them, and each one uses your allowance there.
+- **OpenAlex.** Paste a free key under Scholarly search to get your own daily allowance instead of the small one shared with everyone on your address.
+
+AICO tries a key before keeping it, so a key the service refuses is not saved. Keys stay in your vault, go only to their own service, and can't be read back. If a key stops working, searches carry on without it and say why, and a research report lists it under limits. To replace one, paste the new key over it. It counts at once, so rotating keys is one paste.
+
+While AICO works, the page shows what it is doing: what it searched for, which sites and papers it is reading, how far along it is and how long it has taken. If a step goes quiet, it says when it last had news.
+
+A finished deep research report reads like a paper, with an abstract, numbered sections, a table of sources and formatted references. Every sentence that states a fact passed three checks, and the report counts them: rules applied by code, a verifier reading the source, and a reviewer arguing against the sentence. Cited papers are looked up in independent records, so "Confirmed in 2 records" means the paper exists and is the one named. It does not mean the paper is right. Hover over a citation to see the passage, click it to read it in context, and open Appendix A to see every sentence beside the words it rests on. **Download PDF** saves the whole report.
+
+**Ask from the address bar.** Type a question and press Enter. AICO reads the web and writes the answer as a page, with the
+sources it read and links you can follow. Type a few words and it searches; type an address and it goes there. The row at the
+top says where Enter will go. Ctrl+Enter always asks, and Shift+Enter always searches. Anything you paste searches unless you
+choose otherwise. Change this in **Settings → Browser → Address bar**.
+
+An answer page only reads. It cannot click, sign in or send. To have AICO act on a site, use **Do this with the agent**.
+
+**Deep research.** On a new tab, choose **Deep research** and ask. AICO shows a plan, and nothing is searched until you press
+**Start research**. It then reads the web and scholarly databases, and writes a report.
+
+| In the report | What it means |
+|---|---|
+| Strong | Supported by two or more independent sources |
+| Moderate | Supported by one scholarly source |
+| Limited | One non-scholarly source, or only part of it is supported |
+| Contested | Evidence found in this run disagrees |
+
+Click a number in the text to see the exact words that were read, kept as they were read. The report also lists where sources
+disagree, what could not be read, and every sentence that failed checking. A run stops at a budget you see before it starts, and
+if you close the app, **Carry on** finishes it from where it stopped.
+
+It reads open sources only, so paywalled work may say otherwise, and checking is done by a model, so it can be wrong. Read
+the passages behind anything that matters.
+
+**Papers.** On a paper, the bar above the page offers **Save to library**, **Cite** and **Research this**. Nothing is looked up until
+you press one of them. **Research library** in the side panel keeps your papers and collections, and exports BibTeX, RIS and
+CSL-JSON. **Check references** looks up a list you paste: "Not found" can be true of a real book, so it means look it up by hand.
+
+**Study.** On an article or paper, ask AICO to **Make study cards**. The **Study** page asks each question, waits for your answer, then
+shows the real one. It uses no AI, so it is free. **Teach me this** has AICO ask and hint before it explains.
+
+**Where AICO steps back.** On quizzes, exams and proctored tests AICO will not read, answer or act, and a bar above the page says
+so. The same goes for manuscripts under review, grant applications and gradebooks. Screen readers, zoom and read-aloud keep
+working. If a quiz is ungraded practice, you can say so in that bar. This stops AICO only, and follows your institution's rules
+only as far as its address patterns reach, so check what your course or journal allows.
+
+**Saying how you used AI.** A finished report has **Copy AI-use statement**, written from what the run really did. Adapt it to
+what your journal, funder or course asks for.
 
 ## Planning something first
 
@@ -499,6 +716,8 @@ VerifyApp results, scans and findings, approvals a person gave and calls that
 were refused, models and estimated cost, and the open items. Anything with no
 record is shown as **not run** or **no record** — never inferred.
 
+Newer logs link the turn’s verification decision to its checks. When available, the report includes a project fingerprint, affected files, changed declarations and possible callers. A caller list helps choose tests and does not establish coverage. `RunChecks` can reuse a green result only in the same run with matching commands, directories and file metadata. Pass `force: true` after changing dependencies, external services or environment settings. If the project checks still fail after retries, the final answer carries a warning and the turn records the failure.
+
 ```
 aico evidence                       # the project's latest session, as Markdown
 aico evidence --format short        # "Verified: typecheck, test (412 passed) · not run: lint"
@@ -621,8 +840,9 @@ Every change is shown as a plan first (files, counts, the first hunks) and only
 the plan that was shown can be applied. Applying it is one checkpoint, then
 your project's checks run; if they fail you see why, and one call
 (`Refactor` rollback) undoes the whole change. ast-grep is an optional
-dependency: if your platform skipped it, install it in the project
-(`npm i -D @ast-grep/cli`) or put `ast-grep` on PATH.
+dependency, and the desktop app does not include it: if it is missing, install
+it for yourself (`npm i -g @ast-grep/cli`) and restart AICO. A copy inside a
+project is never run, and the project's `sgconfig.yml` is not read.
 
 ## Delivery: a board of tasks, delivered in parallel
 
@@ -1099,8 +1319,10 @@ lives in the AICO home rather than your repository, and refreshes itself.
   type), so a method's symbol view lists exactly its callers — never those of
   a same-named method on another class. For TypeScript the TypeScript checker
   does this when it is installed (the map says which); in very large projects
-  the symbol you look at is resolved exactly on demand ("exact (on demand)",
-  or "partial" if it takes longer than 8 seconds — ask again). Calls through an
+  the symbol you look at is resolved exactly on demand ("exact (on demand)").
+  "Partial" means there may be more users than it lists, and it says why: it
+  took longer than 8 seconds (ask again), or a file the map does not index uses
+  it, for example one git ignores. Calls through an
   interface are marked **via interface**; an interface's details list the
   types that implement it and why (for Go, the exact method set — a pointer
   receiver means only `*T` satisfies it). The **Exact only** filter hides
@@ -1208,6 +1430,8 @@ Ask for one in plain words: *"make a dashboard of clinics.csv: revenue by month,
 - **Data** (the button on the dashboard) lists the connected sources and shows the one privacy switch: *can the model read rows?* It is **off** by default. With it off, the model sees column names, types, counts, min/max and the most common values, with names, emails, phone numbers, ids and card numbers masked; the numbers on a dashboard come from the engine running the query, not from the model. Turn it on only for data you are happy to send to the model you chose (a local Ollama model is the usual reason to).
 
 Limits, said plainly: sources are CSV/TSV/JSON/Excel files and SQLite files; queries are read-only and capped (rows and time); a dashboard runs at most 400 uncached queries a day and then answers from its cache; warehouses are ClickHouse, BigQuery, Snowflake, Databricks, Amazon Redshift (Data API) and Salesforce (SOQL); a BigQuery access token expires in about an hour, so either refresh it in the credential manager or store a service-account key instead (below).
+
+When a local recursive query hits its time limit, AICO checks the deadline inside the recursion so the worker can stop even while counting rows. Narrow the date range or limit the recursion before trying again. A single long native operation may still take longer to return.
 
 ### Warehouses, schedules and alerts
 
@@ -1348,8 +1572,9 @@ Every rule starts **proposed** and does nothing until you accept it under
 forget (it will not be proposed again), add your own, or export them all. A rule
 that contradicts an accepted one says what it would replace; the old one stays
 in force until you accept the new one. Accepted rules that fit the current
-project are added to each request — at most about 400 tokens, most relevant
-first. Turn on *Auto-accept low-risk style rules* to skip the click for
+project are told to the model — at most about 400 tokens, most relevant first.
+What a chat was told stays in that chat: forgetting a rule, a memory or a fact
+about you stops it being told again, and deleting the chat removes it there too. Turn on *Auto-accept low-risk style rules* to skip the click for
 formatting-only rules; anything about tools, commands or permissions still waits
 for you. *Learn how I work* off stops all of it.
 
@@ -1371,13 +1596,43 @@ Practical notes from real use:
 Ceilings live in Settings: context, spend per session, and permission mode. A
 spend ceiling is the honest way to try an expensive model.
 
-**Reasoning effort** is the *Think* control beside the model picker, in the web
-composer and the VS Code panel alike. It offers only the rungs the current model
+**During a running chat** the desktop and web approval menus affect the current
+turn. For example, switch from *Ask every time* to *Full autonomy* to release
+an ordinary pending tool prompt. Switch back to ask before the next write,
+command or outbound call. A call already running finishes. Protected actions
+such as credential approval and buying or sending in the browser still require
+you. Plan mode and organisation limits still apply.
+
+**Reasoning effort** is the *Think* control beside the model picker in the desktop,
+web composer and VS Code panel. It offers only the rungs the current model
 has, and *Auto* says what the provider does when nothing is sent — adaptive on
-Claude and Gemini, `high` on DeepSeek, `max` on Kimi K3. Pick a rung on one
+Claude and Gemini, `high` on DeepSeek, `max` on Kimi K3 and GLM-5. Pick a rung on one
 model and switch to another that lacks it, and the button shows the rung that
 will actually be sent. What Auto means for a provider is yours to set: each
 provider card in Settings → Models has an *Auto reasoning* control.
+
+On desktop and web, changing *Think* during a turn applies to the next model
+request. It leaves a streaming response alone. Qwen4-35B-A3B served by vLLM
+through an OpenAI-compatible provider supports Off, Low, High and Extra high.
+Auto leaves the choice to the server. A model can answer a simple question
+directly even when thinking is enabled.
+
+For this Qwen4 model, a chat step can use up to 32,768 output tokens by
+default when there is room. Thinking and the answer share that allowance.
+The percentage beside the composer measures conversation context, so a
+single response can hit its limit even at 12%.
+
+AICO makes at most two automatic output-limit retries per turn. If Qwen
+spends a whole response thinking, it retries at Low and then Off. When Low
+is already selected, the retry uses Off. The next ordinary step uses your
+chosen setting again. Changing *Think* during a request takes priority.
+If a tool call was cut short, AICO discards its arguments and requests
+smaller calls. A partial answer gets a request to continue.
+
+**Working in AICO** — ask the agent to inspect your IDE, open a file or check
+a website in the built-in browser. With the desktop tools connected, it can
+use the IDE and its own browser tabs within the current agent's permissions.
+Calls that require a person keep the same checks in every mode.
 
 **The context meter** under the composer is the window the model is being run
 against, and it says where the figure came from — reported by the provider,

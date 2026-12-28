@@ -12,13 +12,13 @@ can expect an initial response within a few days.
 ## Supported versions
 
 Only the latest minor release line receives security fixes — currently
-**`0.57.x`** (branch `release/v0.57`). Fixes ship as a patch release on that
+**`0.58.x`** (branch `release/v0.58`). Fixes ship as a patch release on that
 line; upgrade to the newest patch. Earlier lines receive no fixes.
 
 | Version | Supported |
 |---|---|
-| 0.57.x | yes |
-| < 0.57 | no |
+| 0.58.x | yes |
+| < 0.58 | no |
 
 ## Handling credentials
 

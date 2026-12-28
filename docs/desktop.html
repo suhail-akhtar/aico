@@ -29,7 +29,7 @@
 
 <header class="site-header">
   <div class="inner">
-    <a class="brand" href="./">aico <span class="ver">v0.57.0</span></a>
+    <a class="brand" href="./">aico <span class="ver">v0.58.0</span></a>
     <nav class="site-nav">
       <a href="install.html">Install</a>
       <a href="providers.html">Providers</a>
@@ -61,7 +61,7 @@
     <p>
       Download the installer for your system from the
       <a href="https://github.com/suhail-akhtar/aico/releases/latest">latest release</a>:
-      <code>AICO-Setup-0.57.0-win-x64.exe</code> for Windows, <code>.AppImage</code> or
+      <code>AICO-Setup-0.58.0-win-x64.exe</code> for Windows, <code>.AppImage</code> or
       <code>.deb</code> for Linux. The builds are not code-signed yet, so Windows SmartScreen
       asks once ("More info → Run anyway"). Your chats, providers and settings are the same
       ones the CLI, the web portal and VS Code use — everything lives in <code>~/.aico</code>.
@@ -192,8 +192,9 @@
       from Chrome, Edge, Brave, Vivaldi, Opera and Firefox (their files are only read), and
       passwords from the export file your browser or password manager makes. Passwords live in
       one encrypted vault; the agent can sign in from it on the site a credential belongs to, but
-      the agent, the copilot and the model never see a value. It never solves CAPTCHAs or "I'm
-      human" checks, and a purchase, send or delete waits for your Allow — enforced in code.
+      the vault never gives a stored value to the agent, the copilot or the model, though anything
+      shown on a page can still be read. It never solves CAPTCHAs or "I'm human" checks, and it asks
+      before actions it recognises as buying, sending or deleting. Recognition is not perfect.
     </p>
     <p>
       <strong>It knows what you have open, and what you read.</strong> The copilot keeps a
@@ -210,10 +211,10 @@
       chat with the page attached.
     </p>
     <p>
-      <strong>It can't be talked into things.</strong> A page can hide instructions for an AI in
-      text you cannot see. Before the model reads anything, AICO strips invisible text and marks
-      instructions aimed at the AI as untrusted page content; the shields panel lists what it
-      caught.
+      <strong>Built so a tricked model can do as little as possible.</strong> No AI browser is fully
+      safe from prompt injection, including this one. A page can hide instructions for an AI in text
+      you cannot see. Before the model reads anything, AICO strips invisible text and marks
+      instructions it recognises as untrusted page content; the shields panel lists what it caught.
     </p>
     <p>
       <strong>And it can see what it looks at.</strong> On a model that reads images, a
@@ -327,8 +328,9 @@
 
     <h2>Security built into every change</h2>
     <p>
-      A security scan on every commit, CodeQL, dependency, lockfile and licence checks, an SBOM on
-      every release and an 1,100-attack pen-test suite in CI. Every guard fails closed; a cloned
+      A security scan on every commit, dependency, lockfile and licence checks, an SBOM on every
+      release and an 1,100-attack pen-test suite against the engine's HTTP API, run before every
+      release. Every guard fails closed; a cloned
       repository's settings can only tighten safety; full autonomy and anything that loosens safety
       need a real person. The agent's shell cannot write outside your project, download programs or
       install software globally without you, and the code AICO writes for you gets the same checks.
